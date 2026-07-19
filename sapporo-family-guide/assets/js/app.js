@@ -51,7 +51,6 @@
   };
 
   let mapInitialized = false;
-  let cityMapInitialized = false;
   let leafletPromise = null;
 
   const stopTimeText = stop => {
@@ -87,84 +86,6 @@
     });
     return leafletPromise;
   };
-
-
-
-  const cityPlaces = [
-    { code: 'N06', name: '삿포로역', lat: 43.068661, lng: 141.350755, query: 'Sapporo Station' },
-    { code: 'N07', name: '오도리역', lat: 43.060279, lng: 141.354417, query: 'Odori Station Sapporo' },
-    { code: 'N08', name: '스스키노역', lat: 43.055444, lng: 141.353236, query: 'Susukino Station' }
-  ];
-  const cityHotel = {
-    name: '삿포로 그랜드 호텔',
-    lat: 43.0626869,
-    lng: 141.3509469,
-    url: 'https://maps.app.goo.gl/L17A7geutvdbumHL9'
-  };
-
-  const showCityMapFallback = () => {
-    const mapEl = document.getElementById('cityMap');
-    const fallback = document.getElementById('cityMapFallback');
-    if (mapEl) mapEl.style.display = 'none';
-    if (fallback) fallback.style.display = 'block';
-  };
-
-  const initCityMap = async () => {
-    if (cityMapInitialized) return;
-    const mapEl = document.getElementById('cityMap');
-    const fallback = document.getElementById('cityMapFallback');
-    if (!mapEl || !fallback) return;
-    try {
-      await loadLeaflet();
-      mapEl.style.display = 'block';
-      fallback.style.display = 'none';
-      const map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(map);
-
-      const stationLatLngs = [];
-      cityPlaces.forEach(place => {
-        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query)}`;
-        const icon = L.divIcon({
-          className: 'leaflet-div-icon',
-          html: `<div class="city-station-map-pin">${place.code}</div>`,
-          iconSize: [36, 36],
-          iconAnchor: [18, 18]
-        });
-        L.marker([place.lat, place.lng], { icon })
-          .addTo(map)
-          .bindTooltip(place.name, { permanent: true, direction: 'right', offset: [12, 0], className: 'city-map-tooltip' })
-          .bindPopup(`<strong>${place.name}</strong><br><span>${place.code} · 남북선 중심축</span><br><a href="${mapsUrl}" target="_blank" rel="noopener">Google 지도 열기</a>`);
-        stationLatLngs.push([place.lat, place.lng]);
-      });
-
-      const hotelIcon = L.divIcon({
-        className: 'leaflet-div-icon',
-        html: '<div class="city-hotel-map-pin">🏨</div>',
-        iconSize: [40, 40],
-        iconAnchor: [20, 20]
-      });
-      L.marker([cityHotel.lat, cityHotel.lng], { icon: hotelIcon, zIndexOffset: 500 })
-        .addTo(map)
-        .bindTooltip('우리 숙소', { permanent: true, direction: 'left', offset: [-12, 0], className: 'city-map-tooltip city-hotel-tooltip' })
-        .bindPopup(`<strong>${cityHotel.name}</strong><br><span>삿포로역과 오도리역 사이</span><br><a href="${cityHotel.url}" target="_blank" rel="noopener">Google 지도 열기</a>`);
-
-      L.polyline(stationLatLngs, { color: '#2d6265', weight: 6, opacity: 0.84 }).addTo(map);
-      L.polyline([[cityHotel.lat, cityHotel.lng], [cityPlaces[1].lat, cityPlaces[1].lng]], {
-        color: '#745ca6', weight: 3, opacity: 0.8, dashArray: '6 7'
-      }).addTo(map);
-      const allLatLngs = [...stationLatLngs, [cityHotel.lat, cityHotel.lng]];
-      map.fitBounds(L.latLngBounds(allLatLngs), { paddingTopLeft: [58, 42], paddingBottomRight: [72, 42] });
-      cityMapInitialized = true;
-      window.setTimeout(() => map.invalidateSize(), 250);
-    } catch (error) {
-      console.warn('City map could not be initialized:', error);
-      showCityMapFallback();
-    }
-  };
-
 
   const showMapFallback = () => {
     const mapEl = document.getElementById('routeMap');
@@ -219,9 +140,6 @@
     }
   };
 
-  if (document.getElementById('cityMap')) {
-    window.setTimeout(initCityMap, 120);
-  }
   if (document.getElementById('routeMap')) {
     window.setTimeout(initMap, 120);
   }

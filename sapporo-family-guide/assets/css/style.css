@@ -254,6 +254,7 @@
     .badge.confirmed { color: #2f6840; background: #e7f3e9; }
     .badge.draft { color: #785b25; background: #f8edcf; }
     .badge.tbd { color: #6d6575; background: #eeeaf1; }
+    .badge.standard { color: #514392; background: #ebe8ff; }
 
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat {
@@ -378,6 +379,26 @@
     .photo-card .photo-copy { padding: 16px 17px 17px; }
     .photo-meta { margin-top: 10px; color: #78868a; font-size: 0.68rem; }
 
+    .variant-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 5px;
+      background: #ebe8e1;
+      border-radius: 16px;
+    }
+    .variant-btn {
+      min-height: 43px;
+      padding: 8px 10px;
+      color: #687377;
+      background: transparent;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .variant-btn.active { color: white; background: var(--lavender); box-shadow: 0 5px 14px rgba(76, 57, 128, 0.24); }
+
     .tour-summary {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -447,6 +468,71 @@
     }
 
     .map-wrap { overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 22px; }
+    .city-map-intro {
+      margin: -2px 2px 12px;
+      color: #526168;
+      font-size: 0.82rem;
+    }
+    .city-map-wrap { box-shadow: 0 7px 24px rgba(35, 57, 60, 0.06); }
+    .google-city-map {
+      display: block;
+      width: 100%;
+      height: min(62vh, 520px);
+      min-height: 400px;
+      border: 0;
+      background: #e9efed;
+    }
+    .city-route-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 12px 14px 11px;
+      list-style: none;
+      background: white;
+      border-top: 1px solid var(--line);
+    }
+    .city-route-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 5px 0;
+    }
+    .city-route-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: 34px;
+      bottom: -16px;
+      left: 14px;
+      width: 2px;
+      background: #bfd0ce;
+    }
+    .city-route-number {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      color: white;
+      background: var(--teal-dark);
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 3px 9px rgba(29, 61, 64, .2);
+      font-size: .68rem;
+      font-weight: 900;
+    }
+    .city-route-step.hotel .city-route-number { background: var(--lavender); }
+    .city-route-step strong,
+    .city-route-step small { display: block; }
+    .city-route-step strong { font-size: .8rem; line-height: 1.3; }
+    .city-route-step small { margin-top: 2px; color: var(--muted); font-size: .65rem; line-height: 1.35; }
+    .city-map-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .city-map-actions .map-link { margin-top: 0; }
+    .city-map-actions .map-link.secondary { color: #5a4a82; background: #f0ecfb; }
     #routeMap { display: none; width: 100%; height: min(58vh, 500px); min-height: 390px; background: #e9efed; }
     .map-note { padding: 12px 14px; color: var(--muted); background: #f8f7f2; border-top: 1px solid var(--line); font-size: 0.7rem; }
     .map-fallback { display: block; padding: 12px; }
@@ -482,207 +568,6 @@
     .map-pin span { transform: rotate(45deg); }
     .leaflet-popup-content { margin: 12px 14px; font-family: inherit; line-height: 1.45; }
     .leaflet-popup-content strong { font-size: .9rem; }
-
-
-    /* Central Sapporo walking-area map */
-    .city-map-intro {
-      margin: -2px 2px 12px;
-      color: #526168;
-      font-size: 0.82rem;
-    }
-    .city-map-wrap { box-shadow: 0 7px 24px rgba(35, 57, 60, 0.06); }
-    #cityMap {
-      display: none;
-      width: 100%;
-      height: min(56vh, 460px);
-      min-height: 420px;
-      background: #e9efed;
-    }
-    .city-map-fallback { display: block; padding: 12px; }
-    .city-schematic {
-      position: relative;
-      min-height: 420px;
-      overflow: hidden;
-      background:
-        linear-gradient(rgba(255,255,255,.56), rgba(255,255,255,.56)),
-        repeating-linear-gradient(0deg, transparent 0 48px, rgba(84,111,113,.09) 48px 50px),
-        repeating-linear-gradient(90deg, transparent 0 58px, rgba(84,111,113,.08) 58px 60px),
-        linear-gradient(145deg, #edf3ef, #e3eceb);
-      border-radius: 17px;
-    }
-    .city-schematic::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 16% 78%, rgba(99,152,111,.14), transparent 26%);
-    }
-    .city-compass,
-    .city-axis-caption {
-      position: absolute;
-      z-index: 4;
-      top: 14px;
-      padding: 5px 8px;
-      color: #4f6267;
-      background: rgba(255,255,255,.88);
-      border: 1px solid #d8e1de;
-      border-radius: 999px;
-      font-size: .65rem;
-      font-weight: 850;
-      box-shadow: 0 3px 10px rgba(36,59,62,.06);
-    }
-    .city-compass { right: 13px; }
-    .city-axis-caption { left: calc(45% - 41px); }
-    .city-axis-line {
-      position: absolute;
-      z-index: 1;
-      top: 57px;
-      bottom: 43px;
-      left: calc(45% - 3px);
-      width: 7px;
-      background: linear-gradient(180deg, #3a7674, #2d6265);
-      border: 2px solid rgba(255,255,255,.9);
-      border-radius: 999px;
-      box-shadow: 0 0 0 1px rgba(45,98,101,.18), 0 5px 16px rgba(35,73,76,.16);
-    }
-    .city-stop {
-      position: absolute;
-      z-index: 3;
-      left: calc(45% - 18px);
-      right: 10px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      transform: translateY(-50%);
-    }
-    .city-stop-sapporo { top: 18%; }
-    .city-stop-odori { top: 58%; }
-    .city-stop-susukino { top: 87%; }
-    .city-station-node {
-      display: grid;
-      place-items: center;
-      flex: 0 0 36px;
-      width: 36px;
-      height: 36px;
-      color: white;
-      background: var(--teal-dark);
-      border: 4px solid white;
-      border-radius: 50%;
-      box-shadow: 0 4px 12px rgba(26,61,64,.22);
-      font-size: .58rem;
-      font-weight: 900;
-    }
-    .city-station-label {
-      min-width: 0;
-      padding: 8px 9px;
-      background: rgba(255,255,255,.94);
-      border: 1px solid #d7e0dd;
-      border-radius: 12px;
-      box-shadow: 0 5px 15px rgba(34,57,60,.08);
-      line-height: 1.25;
-    }
-    .city-station-label strong,
-    .city-station-label small { display: block; }
-    .city-station-label strong { font-size: .78rem; }
-    .city-station-label small { margin-top: 3px; color: var(--muted); font-size: .58rem; }
-    .city-hotel-marker {
-      position: absolute;
-      z-index: 5;
-      top: 38%;
-      left: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 36%;
-      max-width: 138px;
-      min-height: 68px;
-      padding: 8px;
-      color: #493d72;
-      background: rgba(250,248,255,.97);
-      border: 2px solid #9c8ac9;
-      border-radius: 15px;
-      box-shadow: 0 7px 18px rgba(76,57,128,.16);
-      text-decoration: none;
-      transform: translateY(-50%);
-    }
-    .city-hotel-marker strong,
-    .city-hotel-marker small { display: block; line-height: 1.25; }
-    .city-hotel-marker strong { font-size: .7rem; }
-    .city-hotel-marker small { margin-top: 3px; font-size: .57rem; }
-    .city-hotel-icon { flex: 0 0 auto; font-size: 1.15rem; }
-    .city-hotel-line {
-      position: absolute;
-      z-index: 2;
-      top: calc(38% - 2px);
-      left: 36%;
-      width: 9%;
-      border-top: 3px dashed #8b78bb;
-    }
-    .hotel-card {
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 12px;
-      margin-top: 12px;
-      align-items: start;
-    }
-    .hotel-card-icon {
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      background: #f0ecfb;
-      border-radius: 15px;
-      font-size: 1.35rem;
-    }
-    .hotel-card-kicker {
-      display: block;
-      margin-bottom: 2px;
-      color: var(--lavender);
-      font-size: .62rem;
-      font-weight: 900;
-      letter-spacing: .11em;
-    }
-    .hotel-card h3 { margin-bottom: 5px; }
-    .hotel-card p { font-size: .78rem; }
-    .city-station-map-pin,
-    .city-hotel-map-pin {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      color: white;
-      background: var(--teal-dark);
-      border: 3px solid white;
-      border-radius: 50%;
-      box-shadow: 0 4px 13px rgba(29,57,61,.3);
-      font-size: .56rem;
-      font-weight: 900;
-    }
-    .city-hotel-map-pin {
-      width: 40px;
-      height: 40px;
-      color: #493d72;
-      background: #f2edff;
-      border-color: white;
-      border-radius: 13px 13px 13px 3px;
-      font-size: 1.15rem;
-      transform: rotate(-4deg);
-    }
-    .leaflet-tooltip.city-map-tooltip {
-      padding: 5px 8px;
-      color: var(--ink);
-      background: rgba(255,255,255,.96);
-      border: 1px solid #d7e0dd;
-      border-radius: 9px;
-      box-shadow: 0 4px 12px rgba(34,57,60,.13);
-      font-family: inherit;
-      font-size: .7rem;
-      font-weight: 850;
-    }
-    .leaflet-tooltip.city-hotel-tooltip {
-      color: #4d3f79;
-      border-color: #cabfeb;
-    }
 
     .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .check-item {
@@ -797,14 +682,14 @@
       :root { --font-scale: .9; }
       body { background: white; }
       .app { width: 100%; max-width: none; box-shadow: none; padding-bottom: 0; }
-      .topbar, .bottom-nav, .notes-box, .map-note, .icon-btn { display: none !important; }
+      .topbar, .bottom-nav, .variant-switch, .notes-box, .map-note, .icon-btn { display: none !important; }
       .page { display: block !important; page-break-before: always; }
       .page:first-child { page-break-before: auto; }
       .cover, .page-head { min-height: 280px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .content { padding: 18px 26px; }
       .card, .stop-card, .day-link { break-inside: avoid; box-shadow: none; }
-      #routeMap, #cityMap { display: none; }
-      .map-fallback, .city-map-fallback { display: block !important; }
+      #routeMap, .google-city-map { display: none; }
+      .map-fallback { display: block !important; }
       .print-only { display: block; }
       a { text-decoration: none; }
     }

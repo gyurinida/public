@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#294f57" />
   <meta name="description" content="2026년 8월, 부모님·오빠·나 네 가족의 삿포로 3박 4일 모바일 여행 안내서" />
   <title>우리 가족 삿포로 여행 안내서</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=5" />
-  <script src="assets/js/app.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=6" />
+  <script src="assets/js/app.js?v=6" defer></script>
 </head>
 <body data-page="overview">
   <div class="app">
@@ -63,33 +63,25 @@
 <span class="badge confirmed">도보 중심</span>
 </div>
 <p class="city-map-intro">삿포로역 → 오도리역 → 스스키노역으로 이어지는 남북 축을 중심으로 움직입니다.</p>
-<div class="map-wrap city-map-wrap">
-<div id="cityMap" aria-label="삿포로역, 오도리역, 스스키노역과 삿포로 그랜드 호텔 위치 지도"></div>
-<div id="cityMapFallback" class="city-map-fallback">
-<div class="city-schematic" role="img" aria-label="북쪽부터 삿포로역, 숙소, 오도리역, 스스키노역 순서로 배치한 시내 행동반경 안내도">
-<span class="city-compass">북 ↑</span>
-<span class="city-axis-caption">도보 중심축</span>
-<div class="city-axis-line" aria-hidden="true"></div>
-<div class="city-stop city-stop-sapporo">
-<span class="city-station-node">N06</span>
-<span class="city-station-label"><strong>삿포로역</strong><small>JR · 지하철</small></span>
+<div class="map-wrap city-map-wrap google-map-card">
+<iframe
+  class="google-city-map"
+  title="삿포로역에서 삿포로 그랜드 호텔과 오도리역을 거쳐 스스키노역까지 이어지는 Google 도보 지도"
+  src="https://maps.google.com/maps?saddr=JR+Sapporo+Station%2C+Sapporo&amp;daddr=Sapporo+Grand+Hotel+to%3AOdori+Station%2C+Sapporo+to%3ASusukino+Station%2C+Sapporo&amp;dirflg=w&amp;hl=ko&amp;z=14&amp;output=embed"
+  loading="lazy"
+  allowfullscreen
+  referrerpolicy="no-referrer-when-downgrade"></iframe>
+<ol class="city-route-list" aria-label="Google 지도에 표시한 도보 이동 순서">
+<li class="city-route-step"><span class="city-route-number">1</span><span><strong>삿포로역</strong><small>JR · 지하철 N06</small></span></li>
+<li class="city-route-step hotel"><span class="city-route-number">2</span><span><strong>삿포로 그랜드 호텔</strong><small>우리 숙소 · 삿포로역과 오도리역 사이</small></span></li>
+<li class="city-route-step"><span class="city-route-number">3</span><span><strong>오도리역</strong><small>오도리 공원 · 지하철 N07</small></span></li>
+<li class="city-route-step"><span class="city-route-number">4</span><span><strong>스스키노역</strong><small>식당가 · 지하철 N08</small></span></li>
+</ol>
+<p class="map-note">Google 지도에 삿포로역 → 숙소 → 오도리역 → 스스키노역 순서의 도보 동선을 표시했습니다. 실제 이동할 때는 공사 구간과 지하보행공간 출입구를 다시 확인하세요.</p>
 </div>
-<a class="city-hotel-marker" href="https://maps.app.goo.gl/L17A7geutvdbumHL9" target="_blank" rel="noopener">
-<span class="city-hotel-icon">🏨</span>
-<span><strong>우리 숙소</strong><small>삿포로 그랜드 호텔</small></span>
-</a>
-<div class="city-hotel-line" aria-hidden="true"></div>
-<div class="city-stop city-stop-odori">
-<span class="city-station-node">N07</span>
-<span class="city-station-label"><strong>오도리역</strong><small>오도리 공원 · TV타워</small></span>
-</div>
-<div class="city-stop city-stop-susukino">
-<span class="city-station-node">N08</span>
-<span class="city-station-label"><strong>스스키노역</strong><small>식당 · 야간 산책</small></span>
-</div>
-</div>
-</div>
-<p class="map-note">세로 선은 위치 관계를 쉽게 보여주는 안내선이며 실제 도보 경로는 아닙니다. 인터넷 연결 시 실제 지도로 전환됩니다.</p>
+<div class="city-map-actions">
+<a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=JR+Sapporo+Station%2C+Sapporo&amp;destination=Susukino+Station%2C+Sapporo&amp;waypoints=Sapporo+Grand+Hotel%7COdori+Station%2C+Sapporo&amp;travelmode=walking" target="_blank" rel="noopener">Google 지도에서 전체 동선 열기 ↗</a>
+<a class="map-link secondary" href="https://maps.app.goo.gl/L17A7geutvdbumHL9" target="_blank" rel="noopener">숙소 위치만 열기 ↗</a>
 </div>
 <article class="card hotel-card">
 <div class="hotel-card-icon" aria-hidden="true">🏨</div>
