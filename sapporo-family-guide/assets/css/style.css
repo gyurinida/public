@@ -144,8 +144,9 @@
     .cover h1 {
       max-width: 12ch;
       margin: 0;
-      font-family: Georgia, "Times New Roman", "Batang", serif;
+      font-family: inherit;
       font-size: clamp(2.35rem, 10vw, 4rem);
+      font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.045em;
       text-wrap: balance;
@@ -253,7 +254,6 @@
     .badge.confirmed { color: #2f6840; background: #e7f3e9; }
     .badge.draft { color: #785b25; background: #f8edcf; }
     .badge.tbd { color: #6d6575; background: #eeeaf1; }
-    .badge.standard { color: #514392; background: #ebe8ff; }
 
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat {
@@ -378,25 +378,6 @@
     .photo-card .photo-copy { padding: 16px 17px 17px; }
     .photo-meta { margin-top: 10px; color: #78868a; font-size: 0.68rem; }
 
-    .variant-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      padding: 5px;
-      background: #ebe8e1;
-      border-radius: 16px;
-    }
-    .variant-btn {
-      min-height: 43px;
-      padding: 8px 10px;
-      color: #687377;
-      background: transparent;
-      border: 0;
-      border-radius: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .variant-btn.active { color: white; background: var(--lavender); box-shadow: 0 5px 14px rgba(76, 57, 128, 0.24); }
 
     .tour-summary {
       display: grid;
@@ -616,7 +597,7 @@
       :root { --font-scale: .9; }
       body { background: white; }
       .app { width: 100%; max-width: none; box-shadow: none; padding-bottom: 0; }
-      .topbar, .bottom-nav, .variant-switch, .notes-box, .map-note, .icon-btn { display: none !important; }
+      .topbar, .bottom-nav, .notes-box, .map-note, .icon-btn { display: none !important; }
       .page { display: block !important; page-break-before: always; }
       .page:first-child { page-break-before: auto; }
       .cover, .page-head { min-height: 280px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }

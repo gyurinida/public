@@ -45,69 +45,23 @@
     box.addEventListener('change', () => storage.setItem(key, box.checked ? '1' : '0'));
   });
 
-  const schedules = {
-    standard: {
-      meeting: '08:00', depart: '08:10', sunagawa: '09:10', patchwork: '10:50', biei: '11:10',
-      bluepond: '12:40', falls: '13:25', shikisai: '14:05', tomita: '15:05', arrival: '18:20'
-    },
-    premium: {
-      meeting: '08:00', depart: '08:10', sunagawa: '09:10', patchwork: '10:50', biei: '11:20',
-      bluepond: '12:50', falls: '13:35', shikisai: '14:15', tomita: '15:15', arrival: '18:30'
-    }
+  const schedule = {
+    meeting: '08:00', depart: '08:10', sunagawa: '09:10', patchwork: '10:50', biei: '11:20',
+    bluepond: '12:50', falls: '13:35', shikisai: '14:15', tomita: '15:15', arrival: '18:30'
   };
 
-  let selectedVariant = 'standard';
-  const routeMarkers = [];
   let mapInitialized = false;
   let leafletPromise = null;
 
-  const stopTimeText = (stop, variant = selectedVariant) => {
-    if (stop.timeKeys) return stop.timeKeys.map(key => schedules[variant][key]).join(' / ');
-    return schedules[variant][stop.timeKey] || '';
+  const stopTimeText = stop => {
+    if (stop.timeKeys) return stop.timeKeys.map(key => schedule[key]).join(' / ');
+    return schedule[stop.timeKey] || '';
   };
 
-  const markerPopup = (stop, variant = selectedVariant) => {
+  const markerPopup = stop => {
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.query)}`;
-    return `<strong>${stop.n}. ${stop.name}</strong><br><span>${stopTimeText(stop, variant)}</span><br><a href="${mapsUrl}" target="_blank" rel="noopener">Google 지도 열기</a>`;
+    return `<strong>${stop.n}. ${stop.name}</strong><br><span>${stopTimeText(stop)}</span><br><a href="${mapsUrl}" target="_blank" rel="noopener">Google 지도 열기</a>`;
   };
-
-  const updateMapMarkerTimes = variant => {
-    routeMarkers.forEach(({ marker, stop }) => marker.setPopupContent(markerPopup(stop, variant)));
-  };
-
-  // Tour variant switching only runs on the 8/12 page.
-  const variantBtns = [...document.querySelectorAll('.variant-btn')];
-  if (variantBtns.length) {
-    const variantBadge = document.getElementById('variantBadge');
-    const variantNote = document.getElementById('variantNote');
-    const patchworkText = document.getElementById('patchworkText');
-    const tourDuration = document.getElementById('tourDuration');
-
-    const setVariant = variant => {
-      selectedVariant = variant;
-      variantBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.variant === variant));
-      document.querySelectorAll('.schedule-time').forEach(el => {
-        const value = schedules[variant][el.dataset.key];
-        if (value) el.textContent = value;
-      });
-      if (variant === 'premium') {
-        if (variantBadge) variantBadge.textContent = '프리미엄 기준';
-        if (variantNote) variantNote.textContent = '프리미엄은 패치워크로드에서 하차해 사진 촬영과 프린트가 포함된 것으로 안내됩니다.';
-        if (patchworkText) patchworkText.textContent = '프리미엄은 패치워크로드에서 하차해 풍경을 촬영하고 사진 프린트 안내를 받는 일정입니다.';
-        if (tourDuration) tourDuration.textContent = '약 10시간 20분';
-      } else {
-        if (variantBadge) variantBadge.textContent = '스탠다드 기준';
-        if (variantNote) variantNote.textContent = '스탠다드는 패치워크로드를 차창 관람하는 일정입니다.';
-        if (patchworkText) patchworkText.textContent = '스탠다드는 버스 차창으로 비에이의 완만한 언덕과 농경지 풍경을 감상합니다.';
-        if (tourDuration) tourDuration.textContent = '약 10시간 10분';
-      }
-      storage.setItem('sapporo-tour-variant', variant);
-      updateMapMarkerTimes(variant);
-    };
-
-    variantBtns.forEach(btn => btn.addEventListener('click', () => setVariant(btn.dataset.variant)));
-    setVariant(storage.getItem('sapporo-tour-variant') === 'premium' ? 'premium' : 'standard');
-  }
 
   const loadLeaflet = () => {
     if (typeof L !== 'undefined') return Promise.resolve();
@@ -173,7 +127,6 @@
           iconAnchor: [17, 34]
         });
         const marker = L.marker([stop.lat, stop.lng], { icon }).addTo(map).bindPopup(markerPopup(stop));
-        routeMarkers.push({ marker, stop });
         latlngs.push([stop.lat, stop.lng]);
       });
       const route = [...latlngs, latlngs[0]];
