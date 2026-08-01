@@ -477,8 +477,7 @@
     .google-city-map {
       display: block;
       width: 100%;
-      height: min(62vh, 520px);
-      min-height: 400px;
+      height: auto;
       border: 0;
       background: #e9efed;
     }
@@ -688,7 +687,7 @@
       .cover, .page-head { min-height: 280px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .content { padding: 18px 26px; }
       .card, .stop-card, .day-link { break-inside: avoid; box-shadow: none; }
-      #routeMap, .google-city-map { display: none; }
+      #routeMap { display: none; }
       .map-fallback { display: block !important; }
       .print-only { display: block; }
       a { text-decoration: none; }
