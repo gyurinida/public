@@ -39,7 +39,7 @@ https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
 - A− / A＋로 글자 크기를 조절할 수 있습니다.
 - 체크리스트와 메모는 같은 브라우저의 로컬 저장소에 보관됩니다.
 - 8월 12일 페이지에는 예약이 확정된 프리미엄 일정만 표시됩니다.
-- 개요의 시내 행동반경은 정적 지도 이미지(`assets/images/sapporo-city-map.jpg`, OpenStreetMap 기반)로 표시되어 인터넷 없이도 보입니다. 8월 12일 투어 지도는 Leaflet과 OpenStreetMap을 사용하고, 연결되지 않으면 간이 노선도가 표시됩니다.
+- 개요의 시내 행동반경은 정적 지도 이미지(`assets/images/sapporo-city-map.jpg`)로 표시되어 인터넷 없이도 보입니다. 8월 12일 투어 지도는 Leaflet과 OpenStreetMap을 사용하고, 연결되지 않으면 간이 노선도가 표시됩니다.
 - 일정, 영업시간, 교통편은 현지 사정에 따라 달라질 수 있으므로 출발 직전에 재확인하세요.
 
 ## 사진 출처와 라이선스
@@ -53,5 +53,13 @@ https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
 - Otaru Canal (day2 스팟 카드) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10040.html
 - Otaru Music Box Museum — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10110.html
 - LeTAO 본점 — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10018.html
+- 스스키노 거리 (day1) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10009.html
+- 오도리 공원 (day1 스팟 카드) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10004.html
+- 삿포로 TV 타워 (day1) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10011.html
+- 홋카이도청 구 본청사 (day1) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_11185.html
+- 홋카이도 대학 (day1) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10013.html
+- 삿포로 맥주 박물관 (day1) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10025.html
+- 나카지마 공원 (day1) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10058.html
+- 니조시장 (day1) — 비지트 홋카이도 https://www.visit-hokkaido.jp/kr/spot/detail_10002.html
 
 상세 원본 링크는 기존 안내서의 자료 출처 섹션과 각 사진 설명을 참고하세요.

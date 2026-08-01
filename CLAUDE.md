@@ -22,7 +22,7 @@ python3 -m http.server 8000 --directory sapporo-family-guide
   - **Storage**: a localStorage wrapper that falls back to an in-memory Map when localStorage is unavailable. Keys are prefixed `sapporo-` (`sapporo-font-scale`, `sapporo-note-<id>`, `sapporo-check-<group>-<id>`).
   - **Notes/checklists**: declarative via `data-note-id`, `data-check-id`/`data-check-group` attributes in HTML — no per-page JS needed.
   - **Day-3 tour map**: Leaflet + OpenStreetMap loaded lazily from unpkg with a 7s timeout; falls back to a simple static route diagram when offline. Tour stop times live in the `schedule` object in app.js.
-- The overview city map is a static image (`assets/images/sapporo-city-map.jpg`) generated from OpenStreetMap tiles — works offline; the OSM attribution baked into the image must be kept.
+- The overview city map is a static image (`assets/images/sapporo-city-map.jpg`, user-supplied annotated map) — works offline. Its `src` carries its own `?v=N` query; bump it when the image content changes.
 - Images are kept small for mobile data use: photos are resized to ~720px wide, JPEG quality ~65.
 - Asset URLs use a `?v=N` cache-busting query (`style.css?v=6`, `app.js?v=6`). Bump the version in **all** HTML pages when editing CSS or JS.
 - `.nojekyll` must stay so GitHub Pages serves files as-is.
